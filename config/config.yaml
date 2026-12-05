@@ -1,0 +1,87 @@
+# AEGIS-Ω Configuration
+
+system:
+  name: "AEGIS-Ω"
+  version: "0.1.0-alpha"
+  environment: "development"   # development | staging | production
+  log_level: "INFO"
+  seed: 42
+
+pipeline:
+  stages:
+    - signature
+    - ml
+    - deep_learning
+    - anomaly
+  early_stop_on_malicious: true   # Zero-trust cascading
+  confidence_threshold: 0.85
+
+detectors:
+  signature:
+    enabled: true
+    rules_path: "config/rules/"
+    default_action: "alert"
+
+  ml:
+    enabled: true
+    model_type: "random_forest"   # random_forest | xgboost | ann
+    model_path: "data/models/ml_classifier.joblib"
+    threshold: 0.75
+
+  deep_learning:
+    enabled: true
+    model_type: "cnn_lstm"
+    model_path: "data/models/cnn_lstm.pt"
+    sequence_length: 20
+    threshold: 0.80
+    device: "cpu"                 # cpu | cuda
+
+  anomaly:
+    enabled: true
+    method: "isolation_forest"    # isolation_forest | dbscan
+    model_path: "data/models/anomaly_detector.joblib"
+    contamination: 0.05
+    threshold: 0.70
+
+feature_extraction:
+  numerical_features:
+    - duration
+    - total_fwd_packets
+    - total_bwd_packets
+    - total_length_fwd_packets
+    - total_length_bwd_packets
+    - fwd_packet_length_mean
+    - bwd_packet_length_mean
+    - flow_bytes_per_sec
+    - flow_packets_per_sec
+    - packet_length_mean
+    - packet_length_std
+    - fin_flag_count
+    - syn_flag_count
+    - rst_flag_count
+    - psh_flag_count
+    - ack_flag_count
+  categorical_features: []
+
+storage:
+  type: "local"                   # local | elasticsearch
+  local_path: "data/processed/alerts"
+  elasticsearch:
+    hosts: ["http://localhost:9200"]
+    index_prefix: "aegis-omega"
+
+response:
+  enabled: true
+  actions:
+    - log
+    - alert
+    # - block   # Requires integration with firewall / Suricata
+  alert_channels:
+    - console
+    # - webhook
+    # - email
+
+collector:
+  mode: "simulation"              # simulation | pcap | live | zeek_logs
+  pcap_path: "data/raw/sample.pcap"
+  zeek_log_path: "data/raw/zeek/"

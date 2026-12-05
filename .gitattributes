@@ -1,0 +1,26 @@
+# Normalize line endings for cross-platform collaboration
+* text=auto eol=lf
+
+# Explicit text types
+*.py      text diff=python
+*.md      text
+*.yml     text
+*.yaml    text
+*.toml    text
+*.json    text
+*.svg     text
+*.sh      text eol=lf
+Makefile  text eol=lf
+
+# Binary assets
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.pt      binary
+*.pth     binary
+*.onnx    binary
+*.pkl     binary
+*.joblib  binary
