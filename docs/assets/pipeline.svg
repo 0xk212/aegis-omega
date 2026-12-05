@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="AEGIS-Ω zero-trust detection pipeline">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a11"/>
+      <stop offset="100%" stop-color="#0d1321"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#7b61ff"/>
+      <stop offset="100%" stop-color="#ff2d55"/>
+    </linearGradient>
+    <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#0090b8"/>
+    </linearGradient>
+    <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#59c6ff"/><stop offset="100%" stop-color="#2b6cff"/>
+    </linearGradient>
+    <linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a58bff"/><stop offset="100%" stop-color="#6a3cff"/>
+    </linearGradient>
+    <linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b8b"/><stop offset="100%" stop-color="#e01e4f"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#16203a" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2d55" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ff2d55" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3c5a86"/>
+    </marker>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <rect width="1200" height="520" fill="url(#grid)"/>
+  <ellipse cx="120" cy="80" rx="360" ry="240" fill="url(#glowA)"/>
+  <ellipse cx="1100" cy="460" rx="380" ry="260" fill="url(#glowB)"/>
+  <rect x="1" y="1" width="1198" height="518" rx="20" fill="none" stroke="#1a2439" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="54" font-family="'DejaVu Sans Mono','SFMono-Regular',monospace"
+        font-size="14" font-weight="700" letter-spacing="4" fill="#5d7ba6">AEGIS-&#937; // DETECTION PIPELINE</text>
+  <text x="44" y="80" font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+        font-size="15" fill="#8ea2bd">Zero-Trust Cascading Architecture</text>
+  <line x1="44" y1="96" x2="1156" y2="96" stroke="#1b2740" stroke-width="1"/>
+
+  <!-- Sources -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif">
+    <rect x="40" y="150" width="170" height="76" rx="12" fill="#0b1220" stroke="#1e2f4c" stroke-width="1.5"/>
+    <rect x="40" y="150" width="4" height="76" rx="2" fill="#00e5ff"/>
+    <text x="60" y="181" font-size="14" font-weight="700" fill="#dce8f7">ZEEK</text>
+    <text x="60" y="203" font-size="11" fill="#7c8fae">conn.log &amp; telemetry</text>
+
+    <rect x="40" y="258" width="170" height="76" rx="12" fill="#0b1220" stroke="#1e2f4c" stroke-width="1.5"/>
+    <rect x="40" y="258" width="4" height="76" rx="2" fill="#7b61ff"/>
+    <text x="60" y="289" font-size="14" font-weight="700" fill="#dce8f7">KAFKA</text>
+    <text x="60" y="311" font-size="11" fill="#7c8fae">aegis.network.flows</text>
+  </g>
+
+  <!-- Source arrows -->
+  <path d="M210 188 H232 V238 H250" fill="none" stroke="#3c5a86" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M210 296 H232 V248 H250" fill="none" stroke="#3c5a86" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 1 -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif">
+    <rect x="250" y="168" width="155" height="150" rx="14" fill="#0b1220" stroke="#1b2c48" stroke-width="1.5"/>
+    <rect x="250" y="168" width="155" height="4" rx="2" fill="url(#s1)"/>
+    <text x="270" y="200" font-family="'DejaVu Sans Mono',monospace" font-size="11" fill="#00e5ff">01</text>
+    <text x="270" y="228" font-size="15" font-weight="700" fill="#eaf3ff">Signature</text>
+    <text x="270" y="250" font-size="11" fill="#7c8fae">Rule engine</text>
+    <text x="270" y="270" font-size="11" fill="#7c8fae">Known threats</text>
+    <circle cx="384" cy="196" r="4" fill="#00e5ff" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Stage 2 -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif">
+    <rect x="425" y="168" width="155" height="150" rx="14" fill="#0b1220" stroke="#1b2c48" stroke-width="1.5"/>
+    <rect x="425" y="168" width="155" height="4" rx="2" fill="url(#s2)"/>
+    <text x="445" y="200" font-family="'DejaVu Sans Mono',monospace" font-size="11" fill="#59c6ff">02</text>
+    <text x="445" y="228" font-size="15" font-weight="700" fill="#eaf3ff">ML</text>
+    <text x="445" y="250" font-size="11" fill="#7c8fae">Random Forest</text>
+    <text x="445" y="270" font-size="11" fill="#7c8fae">Behavioral</text>
+    <circle cx="559" cy="196" r="4" fill="#59c6ff" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Stage 3 -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif">
+    <rect x="600" y="168" width="155" height="150" rx="14" fill="#0b1220" stroke="#1b2c48" stroke-width="1.5"/>
+    <rect x="600" y="168" width="155" height="4" rx="2" fill="url(#s3)"/>
+    <text x="620" y="200" font-family="'DejaVu Sans Mono',monospace" font-size="11" fill="#a58bff">03</text>
+    <text x="620" y="228" font-size="15" font-weight="700" fill="#eaf3ff">CNN-LSTM</text>
+    <text x="620" y="250" font-size="11" fill="#7c8fae">Deep learning</text>
+    <text x="620" y="270" font-size="11" fill="#7c8fae">Spatial + temporal</text>
+    <circle cx="734" cy="196" r="4" fill="#a58bff" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Stage 4 -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif">
+    <rect x="775" y="168" width="155" height="150" rx="14" fill="#0b1220" stroke="#1b2c48" stroke-width="1.5"/>
+    <rect x="775" y="168" width="155" height="4" rx="2" fill="url(#s4)"/>
+    <text x="795" y="200" font-family="'DejaVu Sans Mono',monospace" font-size="11" fill="#ff6b8b">04</text>
+    <text x="795" y="228" font-size="15" font-weight="700" fill="#eaf3ff">Anomaly</text>
+    <text x="795" y="250" font-size="11" fill="#7c8fae">Isolation Forest</text>
+    <text x="795" y="270" font-size="11" fill="#7c8fae">Zero-day</text>
+    <circle cx="909" cy="196" r="4" fill="#ff6b8b" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Stage arrows -->
+  <line x1="405" y1="243" x2="421" y2="243" stroke="#3c5a86" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="580" y1="243" x2="596" y2="243" stroke="#3c5a86" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="755" y1="243" x2="771" y2="243" stroke="#3c5a86" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Output bus -->
+  <line x1="930" y1="243" x2="955" y2="243" stroke="#3c5a86" stroke-width="1.5"/>
+  <line x1="955" y1="162" x2="955" y2="417" stroke="#3c5a86" stroke-width="1.5"/>
+  <g stroke="#3c5a86" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="955" y1="162" x2="978" y2="162"/>
+    <line x1="955" y1="247" x2="978" y2="247"/>
+    <line x1="955" y1="332" x2="978" y2="332"/>
+    <line x1="955" y1="417" x2="978" y2="417"/>
+  </g>
+
+  <!-- Outputs -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">
+    <rect x="980" y="130" width="178" height="64" rx="12" fill="#0b1220" stroke="#1e2f4c" stroke-width="1.5"/>
+    <rect x="980" y="130" width="4" height="64" rx="2" fill="#ff2d55"/>
+    <text x="1002" y="158" fill="#ff6b8b">ALERTS</text>
+    <text x="1002" y="177" font-size="10" font-weight="400" fill="#7c8fae">JSONL + webhooks</text>
+
+    <rect x="980" y="215" width="178" height="64" rx="12" fill="#0b1220" stroke="#1e2f4c" stroke-width="1.5"/>
+    <rect x="980" y="215" width="4" height="64" rx="2" fill="#ff9f43"/>
+    <text x="1002" y="243" fill="#ffb86b">FIREWALL</text>
+    <text x="1002" y="262" font-size="10" font-weight="400" fill="#7c8fae">iptables / dry-run</text>
+
+    <rect x="980" y="300" width="178" height="64" rx="12" fill="#0b1220" stroke="#1e2f4c" stroke-width="1.5"/>
+    <rect x="980" y="300" width="4" height="64" rx="2" fill="#00e5ff"/>
+    <text x="1002" y="328" fill="#5fe7ff">ELASTICSEARCH</text>
+    <text x="1002" y="347" font-size="10" font-weight="400" fill="#7c8fae">aegis-omega-*</text>
+
+    <rect x="980" y="385" width="178" height="64" rx="12" fill="#0b1220" stroke="#1e2f4c" stroke-width="1.5"/>
+    <rect x="980" y="385" width="4" height="64" rx="2" fill="#7b61ff"/>
+    <text x="1002" y="413" fill="#b6a2ff">GRAFANA</text>
+    <text x="1002" y="432" font-size="10" font-weight="400" fill="#7c8fae">live dashboards</text>
+  </g>
+
+  <!-- Bottom note -->
+  <g font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif">
+    <rect x="250" y="360" width="680" height="40" rx="20" fill="#0a1424" stroke="#1b2c48" stroke-width="1"/>
+    <circle cx="276" cy="380" r="4" fill="#2ee6a8" filter="url(#softGlow)"/>
+    <text x="292" y="385" font-size="11.5" fill="#8ea2bd">High-confidence hit short-circuits the cascade — traffic is malicious until proven benign.</text>
+  </g>
+</svg>

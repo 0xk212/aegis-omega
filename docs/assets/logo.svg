@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="AEGIS-Ω logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080b12"/>
+      <stop offset="100%" stop-color="#121826"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#7b61ff"/>
+      <stop offset="100%" stop-color="#ff2d55"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#7b61ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="innerShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Base -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="1" y="1" width="510" height="510" rx="115" fill="none" stroke="#1c2740" stroke-width="2"/>
+  <circle cx="256" cy="238" r="212" fill="url(#halo)"/>
+
+  <!-- Hex frame -->
+  <polygon points="256,44 438,148 438,356 256,460 74,356 74,148"
+           fill="none" stroke="#16203a" stroke-width="2"/>
+  <polygon points="256,70 414,160 414,344 256,434 98,344 98,160"
+           fill="none" stroke="#1d2a46" stroke-width="1" stroke-dasharray="3 9" opacity="0.8"/>
+
+  <!-- Shield -->
+  <path d="M256 96 L400 150 V258 C400 344 340 404 256 432 C172 404 112 344 112 258 V150 Z"
+        fill="#0b111d" fill-opacity="0.86"
+        stroke="url(#brand)" stroke-width="11" stroke-linejoin="round"
+        filter="url(#innerShadow)"/>
+  <path d="M256 128 L372 171 V257 C372 325 326 373 256 398 C186 373 140 325 140 257 V171 Z"
+        fill="none" stroke="#22314f" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Omega -->
+  <text x="256" y="338" text-anchor="middle"
+        font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+        font-size="188" font-weight="700" letter-spacing="-4"
+        fill="url(#brand)" filter="url(#softGlow)">&#937;</text>
+
+  <!-- Circuit accents -->
+  <g stroke="#2a3a5c" stroke-width="2" fill="none">
+    <path d="M74 210 H118"/>
+    <path d="M74 256 H102"/>
+    <path d="M74 302 H118"/>
+    <path d="M438 210 H394"/>
+    <path d="M438 256 H410"/>
+    <path d="M438 302 H394"/>
+  </g>
+  <g fill="#00e5ff">
+    <circle cx="74" cy="210" r="3.5"/>
+    <circle cx="74" cy="302" r="3.5"/>
+  </g>
+  <g fill="#ff2d55">
+    <circle cx="438" cy="210" r="3.5"/>
+    <circle cx="438" cy="302" r="3.5"/>
+  </g>
+  <circle cx="74" cy="256" r="3" fill="#7b61ff"/>
+  <circle cx="438" cy="256" r="3" fill="#7b61ff"/>
+</svg>

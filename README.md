@@ -1,6 +1,5 @@
 <p align="center">
-  <strong>AEGIS-Ω</strong> — Advanced Multi-Stage Hybrid Intrusion Detection System<br/>
-  <em>The Final Shield</em>
+  <img src="docs/assets/banner.svg" alt="AEGIS-Ω — Advanced Multi-Stage Hybrid Intrusion Detection System" width="100%"/>
 </p>
 
 <p align="center">
@@ -38,17 +37,11 @@ Traffic is assumed malicious until proven otherwise. High-confidence detections 
 
 ## Architecture
 
-```
-                    ┌─────────────────────────────────────────────────┐
-                    │                  AEGIS-Ω Pipeline               │
- Network / Zeek ──► │  Signature → ML → CNN-LSTM → Anomaly Detection  │ ──► Alerts
- Kafka Streams  ──► │         (Zero-Trust Early Exit)                 │ ──► Firewall
-                    └─────────────────────────────────────────────────┘
-                                         │
-                    ┌────────────────────┼────────────────────┐
-                    ▼                    ▼                    ▼
-             Elasticsearch          Local JSONL          Grafana
-```
+<p align="center">
+  <img src="docs/assets/pipeline.svg" alt="AEGIS-Ω zero-trust cascading detection pipeline" width="100%"/>
+</p>
+
+Network telemetry from **Zeek** and **Kafka** enters the zero-trust cascade. Each stage either short-circuits on a high-confidence malicious verdict or hands the flow to the next engine. Every decision is persisted to **Elasticsearch** and surfaced in **Grafana**, while the response layer emits alerts and can block the source via `iptables`.
 
 ---
 
@@ -192,5 +185,6 @@ Released under the [MIT License](LICENSE).
 ---
 
 <p align="center">
+  <img src="docs/assets/logo.svg" width="44" alt="AEGIS-Ω logo"/><br/>
   Built by <a href="https://github.com/0xk212">0xk212</a>
 </p>

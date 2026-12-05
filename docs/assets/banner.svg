@@ -1,17 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="AEGIS-Ω banner">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0a0a0f"/>
-      <stop offset="100%" style="stop-color:#12121a"/>
+      <stop offset="0%" stop-color="#070a11"/>
+      <stop offset="55%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#101627"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#00d4ff"/>
-      <stop offset="50%" style="stop-color:#7b61ff"/>
-      <stop offset="100%" style="stop-color:#ff2d55"/>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="48%" stop-color="#7b61ff"/>
+      <stop offset="100%" stop-color="#ff2d55"/>
     </linearGradient>
+    <linearGradient id="brandV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#7b61ff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2d55" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ff2d55" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#16203a" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="1200" height="300" fill="url(#bg)"/>
-  <text x="600" y="130" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" fill="url(#accent)" text-anchor="middle">AEGIS-Ω</text>
-  <text x="600" y="185" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" fill="#a0a0b0" text-anchor="middle">Advanced Multi-Stage Hybrid Intrusion Detection System</text>
-  <text x="600" y="230" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" fill="#606070" text-anchor="middle">The Final Shield • Zero-Trust Cascading Architecture</text>
+
+  <!-- Background -->
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <ellipse cx="150" cy="40" rx="360" ry="260" fill="url(#glowA)"/>
+  <ellipse cx="1140" cy="380" rx="420" ry="280" fill="url(#glowB)"/>
+  <rect x="0" y="0" width="1280" height="400" fill="none" stroke="#1a2439" stroke-width="2"/>
+
+  <!-- Watermark omega -->
+  <text x="1150" y="330" text-anchor="middle"
+        font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+        font-size="330" font-weight="700" fill="#ffffff" opacity="0.035">&#937;</text>
+
+  <!-- Logo mark -->
+  <g>
+    <polygon points="170,52 296,126 296,274 170,348 44,274 44,126"
+             fill="none" stroke="#16203a" stroke-width="2"/>
+    <polygon points="170,70 280,135 280,265 170,330 60,265 60,135"
+             fill="none" stroke="#1d2a46" stroke-width="1" stroke-dasharray="3 8" opacity="0.7"/>
+    <path d="M170 92 L268 128 V210 C268 272 226 316 170 336 C114 316 72 272 72 210 V128 Z"
+          fill="#0a0f1a" fill-opacity="0.9"
+          stroke="url(#brandV)" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M170 116 L250 146 V209 C250 256 219 291 170 308 C121 291 90 256 90 209 V146 Z"
+          fill="none" stroke="#22314f" stroke-width="1.5"/>
+    <text x="170" y="276" text-anchor="middle"
+          font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+          font-size="118" font-weight="700"
+          fill="url(#brandV)" filter="url(#softGlow)">&#937;</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="344" y1="84" x2="344" y2="316" stroke="#1e2a44" stroke-width="1"/>
+  <circle cx="344" cy="200" r="3" fill="#00e5ff"/>
+  <circle cx="344" cy="84" r="2" fill="#7b61ff"/>
+  <circle cx="344" cy="316" r="2" fill="#ff2d55"/>
+
+  <!-- Wordmark -->
+  <text x="392" y="196"
+        font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+        font-size="88" font-weight="700" letter-spacing="-2"
+        fill="url(#brand)" filter="url(#softGlow)">AEGIS-&#937;</text>
+
+  <text x="396" y="238"
+        font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+        font-size="20" fill="#a7b6cc">
+    Advanced Multi-Stage Hybrid Intrusion Detection System
+  </text>
+
+  <!-- Stage chips -->
+  <g font-family="'DejaVu Sans Mono','SFMono-Regular',monospace" font-size="12" font-weight="700">
+    <rect x="396" y="276" width="150" height="34" rx="17" fill="#0d1626" stroke="#1f3350"/>
+    <text x="471" y="298" text-anchor="middle" fill="#00e5ff">01 SIGNATURE</text>
+
+    <rect x="558" y="276" width="102" height="34" rx="17" fill="#0d1626" stroke="#1f3350"/>
+    <text x="609" y="298" text-anchor="middle" fill="#59c6ff">02 ML</text>
+
+    <rect x="672" y="276" width="136" height="34" rx="17" fill="#0d1626" stroke="#1f3350"/>
+    <text x="740" y="298" text-anchor="middle" fill="#a58bff">03 CNN-LSTM</text>
+
+    <rect x="820" y="276" width="126" height="34" rx="17" fill="#0d1626" stroke="#1f3350"/>
+    <text x="883" y="298" text-anchor="middle" fill="#ff6b8b">04 ANOMALY</text>
+  </g>
+
+  <!-- Top-right tagline -->
+  <text x="1236" y="58" text-anchor="end"
+        font-family="'DejaVu Sans Mono','SFMono-Regular',monospace"
+        font-size="12" letter-spacing="4" fill="#4e6280">
+    ZERO-TRUST // CASCADING ARCHITECTURE
+  </text>
+
+  <!-- Bottom line -->
+  <text x="1236" y="356" text-anchor="end"
+        font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif"
+        font-size="13" letter-spacing="6" fill="#3f516d">
+    THE FINAL SHIELD
+  </text>
 </svg>
